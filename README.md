@@ -21,18 +21,18 @@ README.md    # Project documentation
 
 ## Installation guide
 
-1. **Ensure Cloudflare Email Routing is set up**
+1. **Ensure Cloudflare Email Routing is set up**  
     Go to desired Cloudflare zone > Email and setup Email Routing accordingly.
-1. **Create an R2 bucket**
+1. **Create an R2 bucket**  
     Go to Cloudflare dashboard and create a new R2 bucket for storage.
-1. **Clone this repository**
+1. **Clone this repository**  
     Run the following to clone this repository locally:
 
     ```bash
     git clone https://github.com/azraftaohid/email-router
     ```
 
-1. **Modify `wrangler.jsonc` file and set R2 binding**
+1. **Modify `wrangler.jsonc` file and set R2 binding**  
     - Open the [wrangler.jsonc](./wrangler.jsonc) file.
     - Add R2 bucket binding under the `bindings` section as follows
 
@@ -44,11 +44,11 @@ README.md    # Project documentation
      }
      ```
 
-1. **Set up environment variables**
+1. **Set up environment variables**  
     Set appropriate values to environment variables in [wrangler.jsonc](./wrangler.jsonc) or via the Cloudflare dashboard later.
-1. **Deploy to cloudflare**
+1. **Deploy to cloudflare**  
     Run `yarn deploy` to deploy this worker to Cloudflare.
-1. **Set Email destination to this worker**
+1. **Set Email destination to this worker**  
     Go to desired Cloudflare zone > Email Routing, and in the routing rules section, point to this worker as destination.
 
 ## Configuration
@@ -66,11 +66,11 @@ Set the following environment variables for the worker:
 
 Test locally with [Wrangler](https://developers.cloudflare.com/workers/wrangler/) by:
 
-1. **Ensure dependencies are installed**
+1. **Ensure dependencies are installed**  
     Run `yarn init` to install dependencies.
-1. **Start local development server**
+1. **Start local development server**  
     Run `yarn dev` to start the server using Wrangler.
-1. **Post a sample email to the exposed local `/cdn-cgi/handler/email` endpoint**
+1. **Post a sample email to the exposed local `/cdn-cgi/handler/email` endpoint**  
 
     ```bash
     curl --request POST 'http://localhost:8787/cdn-cgi/handler/email' \
@@ -88,12 +88,12 @@ Test locally with [Wrangler](https://developers.cloudflare.com/workers/wrangler/
     X-Mailer: Curl
     Date: Tue, 27 Aug 2024 08:49:44 -0700
     Message-ID: <6114391943504294873000@ZSH-GHOSTTY>
-
+    
     Hi there'
     ```
 
-1. **Check logs for behaviors**
-1. **Optionally, retrieve the saved `.eml` file from R2**
+1. **Check logs for behaviors**  
+1. **Optionally, retrieve the saved `.eml` file from R2**  
     Run the following:
 
     ```bash
