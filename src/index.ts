@@ -11,8 +11,7 @@ function sanitize(input: string) {
  * @returns A timestamp string
  */
 function timestamp(input: Date) {
-	return `${input.getFullYear()}${input.getMonth() + 1}${input.getDate()}`
-		+ `T${input.getHours()}${input.getMinutes()}${input.getSeconds()}`;
+	return input.toISOString().replace(/[-:]/g, "").split(".")[0];
 }
 
 /**
