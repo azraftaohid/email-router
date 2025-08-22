@@ -1,6 +1,6 @@
 {
 	"name": "email-router",
-	"version": "0.0.0",
+	"version": "0.0.1",
 	"private": true,
 	"scripts": {
 		"deploy": "wrangler deploy",
@@ -14,5 +14,9 @@
 		"typescript": "^5.5.2",
 		"vitest": "~3.2.0",
 		"wrangler": "^4.32.0"
-	}
+	},
+	"dependencies": {
+		"nanoid": "^5.1.5"
+	},
+	"license": "MIT"
 }
