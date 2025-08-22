@@ -25,7 +25,8 @@
 		"mode": "smart"
 	},
 	"vars": {
-		"FORWARD_ADDRESSES": "example1@provider.com,example2@provider.com",
-		"ENABLE_FORWARD": true
+		"FORWARD_ADDRESS": "example1@provider.com,example2@provider.com",
+		"FORWARD_STRATEGY": "failover", // Options: "failover", "all"
+		"KEEP_COPY": "undeliverable-only" // Options: "always", "never", "undeliverable-only"
 	}
 }
